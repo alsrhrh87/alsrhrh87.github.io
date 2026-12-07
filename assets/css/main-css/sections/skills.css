@@ -1,0 +1,68 @@
+/* 이 섹션에서만 공통 .section-content 의 폭 제한(850px) 해제 */
+.skills-section .section-content {
+    max-width: none;
+}
+
+.skills-category + .skills-category {
+    margin-top: 48px;
+}
+
+.skills-category h3 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.skills-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 12px 18px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.skill-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.skill-name {
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: #666666;
+}
+
+@media (max-width: 768px) {
+    .skills-list {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 12px;
+    }
+}
+
+/* 로고 이미지가 없는 기술용 텍스트 배지 (Dao, S2, API, CS 등) */
+.skill-logo-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: #f3f3f3;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #666666;
+}

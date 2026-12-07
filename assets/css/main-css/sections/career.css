@@ -1,0 +1,80 @@
+/* 경력 구분선: 섹션 구분선보다 짧게. 100% 로 바꾸면 내용 영역 전체 너비 */
+.career-timeline {
+    --career-divider-width: 800px;
+    --career-line-color: #e5e5e5;
+}
+
+/* 공통 .section-content 의 폭 제한(850px)을 이 섹션에서만 해제 */
+.career-section .section-content {
+    max-width: none;
+}
+
+.career-item {
+    position: relative;
+}
+
+.career-item + .career-item {
+    margin-top: 36px;
+    padding-top: 36px;
+}
+
+.career-item + .career-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--career-divider-width);
+    max-width: 100%;
+    height: 1px;
+    background-color: var(--career-line-color);
+}
+
+/* 제목 → 기간 → 내용 */
+.career-item h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.career-item h3 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #cccccc;
+    transition: border-color 0.2s ease;
+}
+
+.career-item h3 a:hover {
+    border-color: #222222;
+}
+
+.career-period {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #999999;
+}
+
+.career-description {
+    margin: 16px 0 0;
+    max-width: 800px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #777777;
+}
+
+.career-result-label {
+    margin-right: 8px;
+    font-weight: 600;
+    color: #aaaaaa;
+}
+
+@media (max-width: 768px) {
+    .career-item h3 {
+        font-size: 17px;
+    }
+
+    .career-description {
+        font-size: 14px;
+    }
+}

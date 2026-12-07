@@ -1,0 +1,108 @@
+.experience-section .section-content {
+    max-width: none;
+}
+
+/* 회사가 여러 곳이 되면 짧은 구분선으로 나눔 (career 와 같은 방식) */
+.experience-item {
+    position: relative;
+}
+
+.experience-item + .experience-item {
+    margin-top: 48px;
+    padding-top: 48px;
+}
+
+.experience-item + .experience-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    max-width: 100%;
+    height: 1px;
+    background-color: #e5e5e5;
+}
+
+.experience-item h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #333333;
+}
+
+.experience-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.experience-position {
+    font-weight: 600;
+    color: #666666;
+}
+
+.experience-period {
+    color: #999999;
+}
+
+.experience-description {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.experience-description li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #777777;
+}
+
+.experience-description li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: #aaaaaa;
+}
+
+.experience-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.experience-technologies li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #f3f3f3;
+    font-size: 12px;
+    font-weight: 600;
+    color: #777777;
+}
+
+.experience-link {
+    display: inline-block;
+    margin-top: 28px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #333333;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    text-decoration: none;
+}
+
+.experience-link::after {
+    content: " ↗";
+}
+
+@media (max-width: 768px) {
+    .experience-description li {
+        font-size: 14px;
+    }
+}

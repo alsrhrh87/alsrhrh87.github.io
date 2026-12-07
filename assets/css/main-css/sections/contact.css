@@ -1,0 +1,51 @@
+.contact-section .section-content {
+    max-width: none;
+}
+
+.contact-message {
+    margin: 0 0 32px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #777777;
+}
+
+.contact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.contact-item:last-child {
+    border-bottom: 1px solid #eeeeee;
+}
+
+.contact-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #999999;
+}
+
+.contact-item a {
+    justify-self: start;
+    border-bottom: 1px solid #cccccc;
+    font-size: 16px;
+    color: #333333;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .contact-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

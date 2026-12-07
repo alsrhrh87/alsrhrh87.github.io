@@ -1,0 +1,29 @@
+html {
+    scroll-behavior: smooth;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 0 8%;
+}
+
+/* 각 섹션의 세로 여백은 여기서만 관리 (Home은 home.css에서 덮어씀) */
+.portfolio-section {
+    padding: 80px 0;
+}
+
+/* 섹션 구분선 (마크다운의 --- 처럼 섹션 사이에 가로선) */
+.portfolio-section + .portfolio-section {
+    border-top: 1px solid #e5e5e5ec;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .portfolio-section {
+        padding: 60px 0;
+    }
+}

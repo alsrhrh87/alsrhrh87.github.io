@@ -1,0 +1,19 @@
+.about-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.about-description {
+    max-width: 750px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 2.1;
+    color: #666666;
+}
+
+@media (max-width: 768px) {
+    .about-description {
+        font-size: 14px;
+    }
+}
