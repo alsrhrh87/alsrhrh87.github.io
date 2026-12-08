@@ -1,4 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+    initActiveLink();
+    initMobileDrawer();
+});
+
+/* 스크롤 위치에 맞춰 활성 메뉴 변경 */
+function initActiveLink() {
     const links = document.querySelectorAll(".sidebar-link");
     const sections = Array.from(document.querySelectorAll(".portfolio-section"));
     let current = null;
@@ -43,4 +49,42 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", update);
 
     update();
-});
+}
+
+/* 모바일: 햄버거 버튼으로 사이드바 열기/닫기 */
+function initMobileDrawer() {
+    const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("sidebar-toggle");
+    const overlay = document.getElementById("sidebar-overlay");
+    if (!sidebar || !toggle || !overlay) return;
+
+    function setOpen(open) {
+        sidebar.classList.toggle("is-open", open);
+        overlay.classList.toggle("is-visible", open);
+        document.body.classList.toggle("sidebar-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    const isOpen = () => sidebar.classList.contains("is-open");
+
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    overlay.addEventListener("click", () => setOpen(false));
+
+    // 메뉴를 누르면 이동과 동시에 닫기
+    sidebar.querySelectorAll(".sidebar-link").forEach((link) => {
+        link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    // 화면이 넓어지면(데스크톱) 열린 상태를 정리
+    window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => {
+        if (e.matches) setOpen(false);
+    });
+}

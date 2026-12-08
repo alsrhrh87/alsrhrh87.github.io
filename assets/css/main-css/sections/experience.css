@@ -47,37 +47,17 @@
     color: #999999;
 }
 
-.experience-description {
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-}
-
-.experience-description li {
-    position: relative;
-    padding-left: 18px;
-    font-size: 15px;
-    line-height: 1.9;
-    color: #777777;
-}
-
-.experience-description li::before {
-    content: "–";
-    position: absolute;
-    left: 0;
-    color: #aaaaaa;
-}
-
-.experience-technologies {
+/* 사용 기술 */
+.experience-chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 24px 0 0;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
 }
 
-.experience-technologies li {
+.experience-chips li {
     padding: 4px 12px;
     border-radius: 999px;
     background-color: #f3f3f3;
@@ -86,23 +66,107 @@
     color: #777777;
 }
 
-.experience-link {
-    display: inline-block;
-    margin-top: 28px;
-    padding-bottom: 3px;
-    border-bottom: 1px solid #333333;
-    font-size: 14px;
-    font-weight: 600;
+/* 소제목 */
+.experience-block-title {
+    margin: 44px 0 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #999999;
+}
+
+.experience-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #777777;
+}
+
+/* 시스템 규모 */
+.experience-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.experience-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.experience-stats strong {
+    font-size: 26px;
+    font-weight: 800;
     color: #333333;
+}
+
+.experience-stats span {
+    font-size: 13px;
+    color: #888888;
+}
+
+/* PDF 이동 영역: 눈에 띄게 */
+.experience-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+    padding: 28px 32px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.experience-cta-text strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.experience-cta-text p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777777;
+}
+
+.experience-cta-button {
+    flex-shrink: 0;
+    padding: 14px 28px;
+    border-radius: 8px;
+    background-color: #222222;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
     text-decoration: none;
 }
 
-.experience-link::after {
+.experience-cta-button::after {
     content: " ↗";
 }
 
 @media (max-width: 768px) {
-    .experience-description li {
+    .experience-text {
         font-size: 14px;
+    }
+
+    .experience-cta {
+        padding: 22px 20px;
+    }
+
+    .experience-cta-button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
     }
 }

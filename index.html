@@ -34,10 +34,29 @@
     <!-- JavaScript -->
     <script src="./assets/js/sidebar.js" defer></script>
     <script src="./assets/js/main.js" defer></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Global Layout -->
     <div class="page-container">
+
+        <!-- Mobile Sidebar Toggle -->
+        <button id="sidebar-toggle"
+                class="sidebar-toggle"
+                type="button"
+                aria-label="Open menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
         <!-- Sidebar -->
         <aside id="sidebar" class="global-sidebar">
@@ -150,31 +169,68 @@
 
             <!-- 02. About Me -->
             <section id="about" class="portfolio-section about-section">
-
                 <div class="section-container">
                     <h2 class="section-title">About Me</h2>
-                        <span class="typing-text"></span>
-                        <span class="typing-cursor"></span>
-                    </h1>
 
                     <div class="section-content">
 
-                        <h2>Hello, I'm Mingyu Kim.</h2>
-
-                        <p class="about-description">
-                            Software Engineer based in Japan,
-                            interested in Java backend development
-                            and building reliable web applications.
-                        </p>
-
-                        <div class="about-information">
-                            <!-- 자기소개 내용 추가 예정 -->
+                        <div class="about-block">
+                            <h3>自己紹介</h3>
+                            <p class="about-text">
+                                はじめまして。韓国出身で、バックエンドエンジニアを目指している
+                                26歳のキム ミンギュです。2026年2月、日本で働くために来日しました。
+                            </p>
+                            <p class="about-text">
+                                このポートフォリオでは、技術スタック、業務経験、チーム・個人プロジェクト、
+                                そしてこれまでの経歴についてご紹介しています。各セクションは左のサイドバーから
+                                選べますので、お忙しい方は気になるセクションだけでもご覧いただければ幸いです。
+                            </p>
+                            <p class="about-text">どうぞよろしくお願いいたします。</p>
                         </div>
 
+                        <div class="about-block">
+                            <h3>性格</h3>
+                            <p class="about-text">
+                                冒険家タイプです。常に新しいことに挑戦しており、挑戦を前にしたときは、
+                                不安よりも期待のほうが大きくなります。
+                            </p>
+                            <p class="about-text">
+                                人とのコミュニケーションが好きで、「切磋琢磨」という言葉を大切にしています。
+                                人と競い、出会う中でこそ成長できると信じています。
+                                さまざまな人と出会うことも、一つの挑戦ではないでしょうか。
+                            </p>
+                        </div>
+
+                        <div class="about-block">
+                            <h3>趣味</h3>
+                            <p class="about-text">
+                                水泳と旅行が趣味です。最近はクライミングも始めたので、
+                                趣味がさらに増えそうです。
+                            </p>
+                        </div>
+
+                        <div class="about-block">
+                            <h3>働き方</h3>
+                            <p class="about-text">
+                                全体像を理解したうえで仕事を進めるスタイルを好みます。
+                                IT分野では、開発言語・フレームワーク・アーキテクチャを理解することも
+                                大切ですが、私が最も重要だと考えているのはシステム自体への理解です。
+                                質問を重ねてシステムを理解しながら課題を解決してきたことが、私の働き方です。
+                            </p>
+                            <p class="about-text">
+                                AI時代のエンジニアにとって、AIを活用する力は非常に重要だと考えています。
+                                一方で、基礎的なコンピュータの知識がないままAIに頼って、
+                                エンジニアとして成長できるのかという疑問を常に持っています。
+                            </p>
+                            <p class="about-text">
+                                そのため、まず自分で考えてコードを書き、最後にAIにコードレビューをしてもらいます。
+                                自分では気づけなかった点や、より簡潔なクリーンコードを見つけるためにAIを活用しています。
+                                実務でのAI活用事例は、<a href="#experience">Work Experience</a>のセクションでご紹介します。
+                                よろしくお願いいたします。
+                            </p>
+                        </div>
                     </div>
-
                 </div>
-
             </section>
 
 
@@ -302,7 +358,6 @@
                     <h2 class="section-title">
                         Work Experience
                     </h2>
-
                     <div class="section-content">
 
                         <article class="experience-item">
@@ -311,88 +366,124 @@
 
                             <p class="experience-meta">
                                 <span class="experience-position">Software Engineer</span>
-                                <span class="experience-period">2026년 4월 ~ 재직중</span>
+                                <span class="experience-period">2026年4月 ~ 在職中</span>
                             </p>
 
-                            <!-- 담당 업무 요약: 2~4줄 정도로 간단히 -->
-                            <ul class="experience-description">
-                                <li>담당 업무 1: 어떤 시스템/서비스에서 무엇을 개발했는지 한 줄로</li>
-                                <li>담당 업무 2: 맡은 역할이나 개선한 점 한 줄로</li>
-                                <li>담당 업무 3: 필요하면 한 줄 더</li>
-                            </ul>
-
-                            <!-- 실제 업무에서 사용한 기술만 남겨주세요 -->
-                            <ul class="experience-technologies">
+                            <!-- 使用技術 -->
+                            <ul class="experience-chips">
                                 <li>VB.NET</li>
                                 <li>Seasar2</li>
                                 <li>S2Dao</li>
                                 <li>Oracle SQL</li>
                             </ul>
 
-                            <a class="experience-link"
-                               href="./assets/docs/work-experience-spic.pdf"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                View detailed work (PDF)
-                            </a>
+                            <!-- システム概要 -->
+                            <h4 class="experience-block-title">OVERVIEW</h4>
+
+                            <p class="experience-text">
+                                販売・会計・発注・資材・在庫など、複数のサブシステムで構成された
+                                大規模な業務システムです。サブシステムごとに1つのチームが担当しており、
+                                ユーザー権限によって、利用できる機能・表示画面・ボタンの活性／非活性が異なります。
+                            </p>
+
+                            <ul class="experience-stats">
+                                <li>
+                                    <strong>1,000+</strong>
+                                    <span>VBソースファイル</span>
+                                </li>
+                                <li>
+                                    <strong>800+</strong>
+                                    <span>テーブル</span>
+                                </li>
+                                <li>
+                                    <strong>200+</strong>
+                                    <span>ストアドプロシージャ</span>
+                                </li>
+                            </ul>
+
+                            <!-- 詳細資料(PDF)への導線 -->
+                            <div class="experience-cta">
+                                <div class="experience-cta-text">
+                                    <strong>詳細資料 (PDF)</strong>
+                                    <p>
+                                        システム構成・アーキテクチャ・開発環境・担当業務・AI活用の
+                                        具体的な内容をまとめています。
+                                    </p>
+                                </div>
+
+                                <a class="experience-cta-button"
+                                   href="./assets/docs/work-experience-spic.pdf"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    PDFを見る
+                                </a>
+                            </div>
                         </article>
                     </div>
                 </div>
             </section>
 
-            <!-- 05. Personal Projects -->
+            <!-- 05. Personal & Team Projects -->
             <section id="projects" class="portfolio-section projects-section">
-
                 <div class="section-container">
                     <h2 class="section-title">
-                        Personal & Team Projects
+                        Personal &amp; Team Projects
                     </h2>
 
                     <div class="section-content">
 
-                        <div class="projects-list">
+                        <!-- Team Projects -->
+                        <div class="projects-group">
+                            <h3 class="projects-group-title">Team Projects</h3>
 
-                            <article class="project-card">
+                            <div class="projects-list">
 
-                                <div class="project-image">
-                                    <img
-                                        src="./assets/images/projects/waste-app.png"
-                                        alt="Waste Management App"
-                                    >
-                                </div>
+                                <article class="project-card">
+                                    <div class="project-card-header">
+                                        <h4>Waste Management App</h4>
+                                        <span class="project-badge">Team</span>
+                                    </div>
 
-                                <div class="project-information">
-
-                                    <h3>Waste Management App</h3>
-
-                                    <p class="project-description">
-                                        A mobile application that helps
-                                        users understand local waste
-                                        disposal rules.
+                                    <p class="project-meta">
+                                        
                                     </p>
 
-                                    <div class="project-technologies">
-                                        <!-- Java, Spring Boot, Kotlin 등 -->
-                                    </div>
+                                    <p class="project-description">
+                                        地域ごとのごみ出しルールを、分かりやすく確認できるアプリです。
+                                    </p>
 
-                                    <div class="project-links">
-                                        <a href="https://github.com/alsrhrh87"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
-                                            GitHub
-                                        </a>
-                                    </div>
+                                    <!-- 使用技術：実際に使ったものだけ残してください -->
+                                    <ul class="project-chips">
+                                        <li>【Java】</li>
+                                        <li>【Spring Boot】</li>
+                                        <li>【REST API】</li>
+                                        <li>【Kotlin】</li>
+                                        <li>【Docker】</li>
+                                        <li>【Hibernates】</li>
+                                    </ul>
 
-                                </div>
+                                    <a class="project-button"
+                                       href="https://github.com/Hackathon-26/waste-app"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        View on GitHub
+                                    </a>
+                                </article>
 
-                            </article>
-
+                            </div>
                         </div>
 
+                        <!-- Personal Projects：作成したら、このブロックを有効にしてください
+                        <div class="projects-group">
+                            <h3 class="projects-group-title">Personal Projects</h3>
+                            <div class="projects-list">
+                                (project-card を Team Projects と同じ形で追加)
+                            </div>
+                        </div>
+                        -->
+
                     </div>
-
                 </div>
-
             </section>
 
 
@@ -495,8 +586,8 @@
                                     <span class="blog-language">Korean</span>
                                 </div>
                                 <p>
-                                    개발하면서 배운 내용과 학습 기록을
-                                    한국어로 정리하는 기술 블로그입니다.
+                                    開発で学んだことや技術メモを
+                                    韓国語でまとめている技術ブログです。
                                 </p>
                                 <a href="https://velog.io/@alsrhrh87/posts"
                                    target="_blank"
@@ -527,8 +618,8 @@
                                     <span class="blog-language">Korean</span>
                                 </div>
                                 <p>
-                                    개발하면서 배운 내용과 학습 기록을
-                                    한국어로 정리하는 기술 블로그입니다.
+                                    開発で学んだことや技術メモを
+                                    韓国語でまとめている技術ブログです。
                                 </p>
                                 <a href="https://view79764.tistory.com"
                                    target="_blank"
@@ -552,7 +643,7 @@
                     <div class="section-content">
 
                         <p class="contact-message">
-                            Feel free to contact me.
+                            お気軽にお問い合わせください。
                         </p>
 
                         <ul class="contact-list">

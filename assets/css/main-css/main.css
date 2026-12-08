@@ -1,3 +1,11 @@
+/* 폰트: 일본어/한국어/영어가 섞여도 글자 크기와 높이가 고르게 보이도록 지정 */
+body {
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont,
+                 "Hiragino Sans", "Apple SD Gothic Neo", "Malgun Gothic",
+                 "Yu Gothic", Meiryo, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -14,7 +22,7 @@ html {
 
 /* 섹션 구분선 (마크다운의 --- 처럼 섹션 사이에 가로선) */
 .portfolio-section + .portfolio-section {
-    border-top: 1px solid #e5e5e5ec;
+    border-top: 1px solid #e5e5e5;
 }
 
 @media (max-width: 768px) {
